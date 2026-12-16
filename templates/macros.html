@@ -1,0 +1,16 @@
+{% macro data_table(rows) %}
+  {% if rows %}
+  <div class="table-wrap">
+    <table>
+      <thead><tr>{% for k in rows[0].keys() %}<th>{{ k }}</th>{% endfor %}</tr></thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>{% for v in r.values() %}<td>{{ v if v is not none else '' }}</td>{% endfor %}</tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="muted">No rows.</p>
+  {% endif %}
+{% endmacro %}

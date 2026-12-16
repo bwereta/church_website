@@ -1,0 +1,73 @@
+{% extends "base.html" %}
+{% block content %}
+
+<section class="cards">
+  <a class="card" href="{{ url_for('members') }}"><span class="card-label">Members</span><span class="card-value">{{ stats.members }}</span></a>
+  <a class="card" href="{{ url_for('clergy') }}"><span class="card-label">Clergy</span><span class="card-value">{{ stats.clergy }}</span></a>
+  <a class="card" href="{{ url_for('council') }}"><span class="card-label">Parish council</span><span class="card-value">{{ stats.council }}</span></a>
+  <a class="card" href="{{ url_for('sunday_school') }}"><span class="card-label">Sunday school staff</span><span class="card-value">{{ stats.ssm }}</span></a>
+  <a class="card" href="{{ url_for('donations') }}"><span class="card-label">Donations</span><span class="card-value">{{ stats.gifts }}</span></a>
+  <a class="card accent" href="{{ url_for('donations') }}"><span class="card-label">Total donated</span><span class="card-value">{{ stats.total|money }}</span></a>
+  <a class="card" href="{{ url_for('events') }}"><span class="card-label">Events</span><span class="card-value">{{ stats.events }}</span></a>
+  <a class="card" href="{{ url_for('events') }}"><span class="card-label">Event sign-ups</span><span class="card-value">{{ stats.signups }}</span></a>
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <h2>Giving by type</h2>
+    {% for t in by_type %}
+    <div class="bar-row">
+      <div class="bar-label"><span>{{ t.name }}</span><span class="muted">{{ t.total|money }} · {{ t.gifts }} gifts</span></div>
+      <div class="bar"><div class="bar-fill" style="width: {{ t.pct }}%"></div></div>
+    </div>
+    {% else %}
+    <p class="muted">No donations yet.</p>
+    {% endfor %}
+  </div>
+
+  <div class="panel">
+    <h2>Top donors</h2>
+    <ol class="rank">
+      {% for d in top_donors %}
+      <li><span class="rank-name">{{ d.name }}</span><span class="rank-total">{{ d.total|money }}</span></li>
+      {% else %}
+      <li class="muted">No donors yet.</li>
+      {% endfor %}
+    </ol>
+  </div>
+</section>
+
+<section class="grid-2">
+  <div class="panel">
+    <h2>Recent donations</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Date</th><th>Donor</th><th>Type</th><th class="num">Amount</th></tr></thead>
+        <tbody>
+          {% for r in recent %}
+          <tr><td>{{ r.DonationDate }}</td><td>{{ r.donor }}</td>
+              <td><span class="pill">{{ r.DonationType }}</span></td>
+              <td class="num">{{ r.Amount|money }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="panel">
+    <h2>Recent events</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Event</th><th>Date</th><th class="num">People</th></tr></thead>
+        <tbody>
+          {% for e in events %}
+          <tr><td><a href="{{ url_for('events', view=e.EventName) }}">{{ e.EventName }}</a></td>
+              <td>{{ e.DateOfEvent }}</td><td class="num">{{ e.n }}</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+{% endblock %}

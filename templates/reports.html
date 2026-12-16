@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% from "macros.html" import data_table %}
+{% block content %}
+
+{% for name, rows in results %}
+<div class="panel">
+  <h2>{{ name }}</h2>
+  {{ data_table(rows) }}
+</div>
+{% endfor %}
+
+{% endblock %}
