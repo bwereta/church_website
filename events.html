@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% from "macros.html" import data_table %}
+{% block content %}
+
+<div class="panel">
+  <h2>Register a member for an event</h2>
+  <form method="post" class="row">
+    <select name="member">{% for m in members_ %}<option value="{{ m.MemberID }}">{{ m.n }}</option>{% endfor %}</select>
+    <select name="event">{% for e in ev %}<option>{{ e.EventName }}</option>{% endfor %}</select>
+    <button class="btn primary">Register</button>
+  </form>
+</div>
+
+<div class="panel">
+  <h2>All events</h2>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Event</th><th>Date</th><th>Location</th><th>Type</th><th class="num">Participants</th></tr></thead>
+      <tbody>
+        {% for e in ev %}
+        <tr><td><a href="{{ url_for('events', view=e.EventName) }}">{{ e.EventName }}</a></td>
+            <td>{{ e.DateOfEvent }}</td><td>{{ e.Location }}</td>
+            <td><span class="pill">{{ e.EventType }}</span></td><td class="num">{{ e.n }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% if view %}
+<div class="panel">
+  <h2>Participants: {{ view }}</h2>
+  {{ data_table(people) }}
+</div>
+{% endif %}
+
+{% endblock %}

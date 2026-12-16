@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="panel">
+  <h2>Add Sunday school staff member</h2>
+  <form method="post" class="form-grid">
+    <input type="hidden" name="action" value="add">
+    <select name="member" required>
+      <option value="">Select member...</option>
+      {% for m in members_ %}
+      <option value="{{ m.MemberID }}">{{ m.n }}</option>
+      {% endfor %}
+    </select>
+    <input type="text" name="dept" maxlength="60" placeholder="Department name" required>
+    <input type="number" step="0.01" min="0" name="budget" placeholder="Department budget" required>
+    <input type="text" name="responsible" maxlength="100" placeholder="Responsibilities" required>
+    <label style="flex-direction: row; align-items: center; gap: 8px;">
+      <input type="checkbox" name="chair" value="1">
+      Department chair
+    </label>
+    <button class="btn primary">Add staff</button>
+  </form>
+</div>
+
+<div class="panel">
+  <h2>{{ rows|length }} staff member(s) · Total budget: {{ total|money }}</h2>
+  <div class="table-wrap">
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Member</th>
+          <th>Role</th>
+          <th>Department</th>
+          <th>Responsible</th>
+          <th class="num">Budget</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in rows %}
+        <tr>
+          <td>{{ r.MemberID }}
+            <form id="ss{{ r.MemberID }}" method="post"><input type="hidden" name="id" value="{{ r.MemberID }}"></form>
+          </td>
+          <td>{{ r.name }}</td>
+          <td>
+            {% if r.DeptChair %}
+            <span class="pill">Chair</span>
+            {% else %}
+            <span class="muted">Staff</span>
+            {% endif %}
+          </td>
+          <td>{{ r.DeptName }}</td>
+          <td>{{ r.Responsible }}</td>
+          <td class="num">
+            <input form="ss{{ r.MemberID }}" type="number" step="0.01" min="0" name="budget"
+                   value="{{ r.DeptBudget }}" style="width: 120px;">
+          </td>
+          <td class="actions">
+            <button form="ss{{ r.MemberID }}" name="action" value="update" class="btn">Save</button>
+            <button form="ss{{ r.MemberID }}" name="action" value="delete" class="btn danger"
+                    onclick="return confirm('Remove this Sunday school staff member?')">Delete</button>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="7" class="empty-state">No Sunday school staff members yet.</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}

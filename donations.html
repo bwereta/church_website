@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="panel">
+  <h2>Record donation</h2>
+  <form method="post" class="form-grid">
+    <select name="member">
+      <option value="">Anonymous</option>
+      {% for m in members_ %}<option value="{{ m.MemberID }}">{{ m.n }}</option>{% endfor %}
+    </select>
+    <select name="type">{% for x in types %}<option>{{ x }}</option>{% endfor %}</select>
+    <input type="date" name="date" value="{{ today }}" required>
+    <input type="number" step="0.01" name="amount" placeholder="Amount" required>
+    <button class="btn primary">Save donation</button>
+  </form>
+</div>
+
+<div class="panel">
+  <h2>Recent donations</h2>
+  <form method="get" class="row">
+    <select name="type">
+      <option value="">All types</option>
+      {% for x in types %}<option {{ 'selected' if x == t }}>{{ x }}</option>{% endfor %}
+    </select>
+    <button class="btn">Filter</button>
+  </form>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>ID</th><th>Date</th><th>Donor</th><th>Type</th><th class="num">Amount</th></tr></thead>
+      <tbody>
+        {% for r in rows %}
+        <tr><td>{{ r.DonationID }}</td><td>{{ r.DonationDate }}</td><td>{{ r.Donor }}</td>
+            <td><span class="pill">{{ r.DonationType }}</span></td>
+            <td class="num">{{ r.Amount|money }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+{% endblock %}
